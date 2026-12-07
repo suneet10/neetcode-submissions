@@ -1,0 +1,2 @@
+-- Write your query below
+SELECT s.student_id,MIN(s.exam_id) AS exam_id,MAX(s.score) AS score FROM exam_results AS s WHERE s.score = (SELECT MAX(r.score) FROM exam_results AS r WHERE r.student_id = s.student_id) GROUP BY s.student_id ORDER BY s.student_id ASC; 
