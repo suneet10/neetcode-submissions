@@ -1,0 +1,2 @@
+-- Write your query below
+SELECT p.product_name, p.product_id, o.order_id, o.order_date FROM products AS p INNER JOIN orders AS o ON p.product_id = o.product_id WHERE o.order_date = (SELECT r.order_date FROM orders AS r WHERE r.product_id = o.product_id ORDER BY r.order_date DESC LIMIT 1) ORDER BY p.product_name ASC, p.product_id ASC, o.order_id ASC;
