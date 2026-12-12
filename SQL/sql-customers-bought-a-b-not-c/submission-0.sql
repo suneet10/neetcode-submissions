@@ -1,0 +1,2 @@
+-- Write your query below
+SELECT o.customer_id,c.customer_name FROM orders AS o INNER JOIN customers AS c ON c.customer_id = o.customer_id WHERE 'A' IN (SELECT product_name FROM orders as r WHERE r.customer_id = o.customer_id) AND 'B' IN (SELECT product_name FROM orders as d WHERE d.customer_id = o.customer_id) AND 'C' NOT IN (SELECT product_name FROM orders as e WHERE e.customer_id = o.customer_id) GROUP BY o.customer_id,c.customer_name ORDER BY c.customer_name;
