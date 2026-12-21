@@ -1,0 +1,1 @@
+SELECT (SELECT salary FROM employee WHERE salary NOT IN (SELECT salary FROM employee GROUP BY salary ORDER BY salary DESC LIMIT (SELECT n FROM params)-1) ORDER BY salary DESC LIMIT 1) AS nth_highest_salary;
