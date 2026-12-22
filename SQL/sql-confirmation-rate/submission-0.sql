@@ -1,0 +1,4 @@
+-- Write your query below
+WITH confirmed AS (SELECT user_id,COUNT(action) AS confirmed FROM confirmations WHERE action = 'confirmed' GROUP BY user_id), timeout AS (SELECT user_id,COUNT(action) AS timeouts FROM confirmations WHERE action = 'timeout' GROUP BY user_id)
+
+SELECT signups.user_id, CASE WHEN confirmed+timeouts = 0 THEN 0 ELSE ROUND(((CASE WHEN confirmed IS null THEN 0 ELSE confirmed END)*1.0/(CASE WHEN (CASE WHEN confirmed IS null THEN 0 ELSE confirmed END)+(CASE WHEN timeouts IS null THEN 0 ELSE timeouts END) = 0 THEN 1 ELSE (CASE WHEN confirmed IS null THEN 0 ELSE confirmed END)+(CASE WHEN timeouts IS null THEN 0 ELSE timeouts END) END)),2) END AS confirmation_rate FROM signups LEFT JOIN confirmed ON signups.user_id = confirmed.user_id LEFT JOIN timeout ON signups.user_id = timeout.user_id;
