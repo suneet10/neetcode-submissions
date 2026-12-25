@@ -1,0 +1,17 @@
+class Solution:
+    def removeDuplicates(self, nums: List[int]) -> int:
+        
+        if len(nums) == 1:
+            return nums
+
+        i = 1
+
+        while i < len(nums) and nums[i] >= nums[i-1]:
+
+            if nums[i] == nums[i-1]:
+                temp = nums.pop(i)
+
+            else:
+                i += 1
+
+        return i
