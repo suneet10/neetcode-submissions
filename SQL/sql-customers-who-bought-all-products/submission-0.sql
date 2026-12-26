@@ -1,0 +1,1 @@
+SELECT DISTINCT customer_id FROM customer a WHERE (SELECT COUNT(DISTINCT product_key) FROM customer b WHERE a.customer_id = b.customer_id) = (SELECT COUNT(*) FROM product);
